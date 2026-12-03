@@ -1,4 +1,4 @@
-FROM azul/zulu-openjdk-alpine:21-jre-headless@sha256:d25045ccce399c0a09c79bd0268e82fa96b9792518ff68d9873984858956301e
+FROM azul/zulu-openjdk-alpine:21-jre-headless@sha256:0751dd3fbfe81b77a888e680b58478ba96c2926a5bbb9b1f0c58d1921b4e13a9
 
 RUN set -eux; \
     adduser -S app
