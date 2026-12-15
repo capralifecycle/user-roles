@@ -56,18 +56,19 @@
 
     <!-- AWS -->
     <awssdk.version>2.60.1</awssdk.version>
+    <netty.version>4.2.22.Final</netty.version>
 
     <!-- Serialization -->
     <kotlinx-serialization.version>1.13.0</kotlinx-serialization.version>
-    <jackson3.version>3.3.0</jackson3.version>
-    <jackson2.version>2.23.0</jackson2.version>
+    <jackson3.version>3.3.1</jackson3.version>
+    <jackson2.version>2.23.1</jackson2.version>
     <jackson.annotations.version>2.23</jackson.annotations.version>
 
     <!-- Logging -->
     <logback-classic.version>1.6.8</logback-classic.version>
     <logstash-logback-encoder.version>9.0</logstash-logback-encoder.version>
     <slf4j.version>2.0.20</slf4j.version>
-    <opentelemetry.version>1.68.0</opentelemetry.version>
+    <opentelemetry.version>1.69.0</opentelemetry.version>
 
     <!-- Other -->
     <arrow.version>2.3.0.1</arrow.version>
@@ -145,6 +146,13 @@
         <groupId>software.amazon.awssdk</groupId>
         <artifactId>bom</artifactId>
         <version>${awssdk.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>io.netty</groupId>
+        <artifactId>netty-bom</artifactId>
+        <version>${netty.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
