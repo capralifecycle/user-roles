@@ -1,7 +1,8 @@
 name: ci
 on:
   push:
-    branches: "**"
+    branches:
+      - "**"
 
 defaults:
   run:
@@ -29,16 +30,9 @@ jobs:
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
-          distribution: "zulu"
-          java-version: "21"
-          java-package: jdk
-
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-          restore-keys: |
-            ${{ runner.os }}-maven-
+          java-version-file: .tool-versions
+          cache: maven
+          cache-read-only: ${{ github.ref != 'refs/heads/master' }}
 
       - name: store branch name in environment
         run: echo "BRANCH_NAME=$(echo ${GITHUB_REF##*/})" >> "$GITHUB_ENV"
